@@ -65,9 +65,6 @@ export function Header() {
               </span>
             )}
           </Link>
-          <Link href="/store" className="btn btn-primary btn-sm hidden lg:inline-flex">
-            Shop now
-          </Link>
           <button
             type="button"
             className="grid size-11 place-items-center rounded-md text-garden-deep hover:bg-mist md:hidden"
@@ -97,11 +94,6 @@ export function Header() {
                 </Link>
               </li>
             ))}
-            <li className="pt-4">
-              <Link href="/store" className="btn btn-primary w-full">
-                Shop now
-              </Link>
-            </li>
           </ul>
         </nav>
       )}
