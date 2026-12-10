@@ -72,7 +72,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: SP }
   return (
     <div className="max-w-5xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="t-h2">Reports</h1>
+        <h1 className="t-h2">Sales trends</h1>
         <a href="/admin/export/orders" className="btn btn-outline btn-sm"><Download aria-hidden size={16} /> Export all orders (CSV)</a>
       </div>
       <p className="mt-2 text-muted">Worked out from your real orders only. Nothing here is estimated.</p>

@@ -1,10 +1,8 @@
-import Image from "next/image";
-import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { can, ROLE_LABEL, type Permission } from "@/lib/permissions";
 import { adminCounts } from "@/lib/admin-stats";
-import { AdminNav, type NavGroup } from "@/components/admin/AdminNav";
-import { logoutAction } from "../actions";
+import { type NavGroup } from "@/components/admin/AdminNav";
+import { AdminShell } from "@/components/admin/AdminShell";
 
 export const dynamic = "force-dynamic";
 
@@ -56,26 +54,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   ];
 
   return (
-    <div className="min-h-screen bg-mist lg:grid lg:grid-cols-[15rem_1fr]">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2 focus:font-semibold">Skip to the page content</a>
-      <aside className="border-b border-line bg-paper lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r">
-        <div className="flex items-center justify-between gap-3 px-4 py-3 lg:block lg:px-5 lg:py-5">
-          <Link href="/admin" aria-label="Admin overview" className="block">
-            <Image src="/images/surya-3star-logo.webp" alt="Surya 3 Star Tea" width={700} height={430} className="h-9 w-auto lg:h-12" />
-          </Link>
-          <p className="hidden text-sm text-muted lg:mt-3 lg:block">Signed in as <strong className="text-ink">{user.name}</strong> ({ROLE_LABEL[user.role]})</p>
-          <div className="flex items-center gap-3 lg:mt-2">
-            <Link href="/" target="_blank" className="text-sm font-semibold text-garden underline underline-offset-4">View website</Link>
-            <form action={logoutAction}>
-              <button type="submit" className="btn btn-outline btn-sm">Sign out</button>
-            </form>
-          </div>
-        </div>
-        <AdminNav groups={groups} />
-      </aside>
-      <main id="main" tabIndex={-1} className="min-w-0 outline-none">
-        <div className="px-5 py-8 md:px-8 md:py-10">{children}</div>
-      </main>
-    </div>
+    <AdminShell groups={groups} user={{ name: user.name, role: ROLE_LABEL[user.role] }} canSell={has("sales")}>
+      {children}
+    </AdminShell>
   );
 }

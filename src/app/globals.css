@@ -278,6 +278,91 @@
     }
   }
 
+
+  /* ---------- Admin dashboard ---------- */
+  .admin {
+    --admin-shadow: 0 1px 2px rgb(15 58 53 / 0.05), 0 1px 3px rgb(15 58 53 / 0.04);
+  }
+  /* Page titles inside the dashboard are calmer than on the public site. */
+  .admin-main h1.t-h2 {
+    font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem);
+    letter-spacing: -0.024em;
+  }
+  /* Every white card gets a hairline border and a soft shadow, so cards read as cards on the grey canvas. */
+  .admin-main .bg-paper.rounded-2xl,
+  .admin-main .card {
+    border: 1px solid rgb(216 225 219 / 0.9);
+    box-shadow: var(--admin-shadow);
+  }
+  .admin-main .card {
+    background: var(--color-paper);
+    border-radius: 1rem;
+  }
+  /* Tables: quiet header, comfortable rows, hover highlight. */
+  .admin-main table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .admin-main thead th {
+    background: #f7f9f7;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+  .admin-main thead tr:first-child th:first-child {
+    border-top-left-radius: 1rem;
+  }
+  .admin-main thead tr:first-child th:last-child {
+    border-top-right-radius: 1rem;
+  }
+  .admin-main tbody tr {
+    transition: background-color 0.12s ease;
+  }
+  .admin-main tbody tr:hover {
+    background: rgb(243 246 242 / 0.7);
+  }
+  .admin-main .field {
+    border-color: #c9d5ce;
+    min-height: 2.75rem;
+  }
+  .admin-main .field:focus-visible {
+    box-shadow: 0 0 0 4px rgb(23 86 78 / 0.12);
+  }
+  .admin-fade {
+    animation: admin-fade 0.18s ease both;
+  }
+  .admin-slide {
+    animation: admin-slide 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes admin-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes admin-slide {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  .skeleton {
+    background: linear-gradient(90deg, #e9eeea 0%, #f4f7f5 50%, #e9eeea 100%);
+    background-size: 200% 100%;
+    animation: skeleton 1.2s ease-in-out infinite;
+    border-radius: 0.75rem;
+  }
+  @keyframes skeleton {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
   .skip-link {
     position: absolute;
     left: 1rem;

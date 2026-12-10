@@ -7,7 +7,7 @@ import { loginAction, secondStepAction, type ActionState } from "@/app/admin/act
 export function LoginForm() {
   const [state, action, pending] = useActionState<ActionState, FormData>(loginAction, {});
   return (
-    <form action={action} className="mt-5 grid gap-4">
+    <form action={action} className="grid gap-4">
       <div>
         <label htmlFor="username" className="label">Sign-in name <span className="hint font-normal">(owner: leave blank)</span></label>
         <input id="username" name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} maxLength={40} className="field" />
@@ -30,7 +30,7 @@ export function SecondStepForm() {
   const [state, action, pending] = useActionState<ActionState, FormData>(secondStepAction, {});
   const expired = !!state.fieldErrors?.restart;
   return (
-    <form action={action} className="mt-5 grid gap-4">
+    <form action={action} className="grid gap-4">
       <p className="text-muted">Open your authenticator app and type the 6-digit code for Surya Foods. Lost your phone? Use one of your recovery codes instead.</p>
       <div>
         <label htmlFor="code" className="label">Code</label>

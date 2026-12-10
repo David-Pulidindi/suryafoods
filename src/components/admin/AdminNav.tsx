@@ -30,39 +30,57 @@ export interface NavGroup {
   items: { href: string; label: string; icon: keyof typeof ICONS; badge?: number; exact?: boolean }[];
 }
 
-export function AdminNav({ groups }: { groups: NavGroup[] }) {
+const isActive = (path: string, href: string, exact?: boolean) => (exact ? path === href : path === href || path.startsWith(href + "/"));
+
+/** The label of the menu entry that best matches the current address (longest match wins). */
+export function findNavLabel(groups: NavGroup[], path: string): string {
+  let best = { len: -1, label: "Overview" };
+  for (const g of groups)
+    for (const it of g.items)
+      if (isActive(path, it.href, it.exact) && it.href.length > best.len) best = { len: it.href.length, label: it.label };
+  if (path.startsWith("/admin/print")) return "Print";
+  return best.label;
+}
+
+export function AdminNav({ groups, onNavigate }: { groups: NavGroup[]; onNavigate?: () => void }) {
   const path = usePathname();
-  const active = (href: string, exact?: boolean) => (exact ? path === href : path === href || path.startsWith(href + "/"));
+  // Only the most specific match is highlighted ("New sale" and "Orders" never light up together).
+  const current = findNavLabel(groups, path);
   return (
-    <nav aria-label="Admin" className="px-3 pb-4 lg:pb-8">
-      <div className="flex gap-x-1 overflow-x-auto pb-1 lg:block lg:overflow-visible lg:pb-0">
-        {groups.map((g, gi) => (
-          <div key={gi} className="flex shrink-0 gap-1 lg:mt-5 lg:block lg:first:mt-0">
-            {g.title && <p className="hidden px-3 pb-1 text-xs font-bold uppercase tracking-wider text-muted lg:block">{g.title}</p>}
+    <nav aria-label="Admin" className="px-3 pb-6">
+      {groups.map((g, gi) => (
+        <div key={gi} className={gi === 0 ? "" : "mt-6"}>
+          {g.title && <p className="px-3 pb-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-white/45">{g.title}</p>}
+          <ul className="space-y-0.5">
             {g.items.map((it) => {
               const Icon = ICONS[it.icon];
-              const on = active(it.href, it.exact);
+              const on = isActive(path, it.href, it.exact) && it.label === current;
               return (
-                <Link
-                  key={it.href}
-                  href={it.href}
-                  aria-current={on ? "page" : undefined}
-                  className={`flex min-h-10 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-[0.93rem] font-semibold no-underline transition-colors ${on ? "bg-garden text-white" : "text-ink hover:bg-mist"}`}
-                >
-                  <Icon aria-hidden size={18} />
-                  <span>{it.label}</span>
-                  {it.badge ? (
-                    <span className={`ml-auto grid min-w-5 place-items-center rounded-full px-1.5 text-xs font-bold leading-5 ${on ? "bg-white text-garden-deep" : "bg-chai text-white"}`}>
-                      <span className="sr-only">{it.badge} waiting: </span>
-                      {it.badge}
-                    </span>
-                  ) : null}
-                </Link>
+                <li key={it.href}>
+                  <Link
+                    href={it.href}
+                    aria-current={on ? "page" : undefined}
+                    onClick={onNavigate}
+                    className={`group relative flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-[0.92rem] font-medium no-underline transition-colors ${
+                      on ? "bg-white/[0.12] text-white" : "text-white/75 hover:bg-white/[0.06] hover:text-white"
+                    }`}
+                  >
+                    {on && <span aria-hidden className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-sun" />}
+                    <Icon aria-hidden size={18} className={on ? "text-sun" : "text-white/55 group-hover:text-white/85"} />
+                    <span className="truncate">{it.label}</span>
+                    {it.badge ? (
+                      <span className="ml-auto grid min-w-5 place-items-center rounded-full bg-chai px-1.5 text-[0.7rem] font-bold leading-5 text-white">
+                        <span className="sr-only">{it.badge} waiting: </span>
+                        {it.badge}
+                      </span>
+                    ) : null}
+                  </Link>
+                </li>
               );
             })}
-          </div>
-        ))}
-      </div>
+          </ul>
+        </div>
+      ))}
     </nav>
   );
 }
