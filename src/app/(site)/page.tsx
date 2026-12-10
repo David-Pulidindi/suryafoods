@@ -39,77 +39,32 @@ export default async function HomePage() {
     { icon: MapPin, text: `Loved in ${joinList(servedAreas)}` },
   ];
 
-  const words = hero.headline.trim().split(/\s+/);
-  const tailCount = words.length >= 4 ? 2 : words.length >= 2 ? 1 : words.length;
-  const headLead = words.slice(0, words.length - tailCount).join(" ");
-  const headTail = words.slice(words.length - tailCount).join(" ");
-  const years = new Date().getFullYear() - story.since;
-  const proof = [
-    { value: `${years}+ years`, label: `Blending tea since ${story.since}` },
-    { value: `${products.length} ${products.length === 1 ? "tea" : "teas"}`, label: `from ${brands.length} ${brands.length === 1 ? "brand" : "brands"}` },
-    { value: `${sourcing.length} ${sourcing.length === 1 ? "region" : "regions"}`, label: `tea from ${joinList([...new Set(sourcing.map((x) => x.region))])}` },
-    { value: `${servedAreas.length} ${servedAreas.length === 1 ? "town" : "towns"}`, label: "served locally, and now online" },
-  ];
-
   return (
     <>
       <JsonLd data={[organizationLd(settings), websiteLd(settings)]} />
 
-      {/* Hero: deep tea-garden green, the sun (Surya) rising behind the whole range */}
-      <section aria-labelledby="hero-heading" className="on-dark relative isolate overflow-hidden bg-garden-deep text-white">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(60%_80%_at_78%_35%,rgb(244_179_36/0.28),transparent_70%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_0%_100%,rgb(47_143_78/0.35),transparent_70%)]" />
-          <svg className="absolute inset-0 h-full w-full opacity-[0.06]" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="leaves" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
-                <path d="M28 6c9 8 9 22 0 30-9-8-9-22 0-30Z M28 12v22" fill="none" stroke="white" strokeWidth="1.4" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#leaves)" />
-          </svg>
-        </div>
-
-        <div className="wrap relative grid items-center gap-10 pb-16 pt-12 md:grid-cols-[5fr_6fr] md:gap-6 md:pb-24 md:pt-16 lg:grid-cols-[5fr_7fr] lg:gap-10 lg:pb-28 lg:pt-20">
-          <div className="max-w-xl lg:max-w-[35rem]">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white ring-1 ring-white/20 backdrop-blur">
-              <span aria-hidden className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-sun opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex size-2 rounded-full bg-sun" />
-              </span>
+      {/* Hero: plain and product-first, like a shop front */}
+      <section aria-labelledby="hero-heading" className="border-b border-line bg-paper">
+        <div className="wrap grid items-center gap-10 py-10 md:grid-cols-2 md:gap-12 md:py-16 lg:py-20">
+          <div className="max-w-xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-chai">
               Since {story.since} · {servedAreas[0] ?? "East Godavari"}
             </p>
-            <h1 id="hero-heading" className="t-hero mt-6 !text-[clamp(2.3rem,1.2rem+3.4vw,4.1rem)]">
-              {headLead}
-              {headLead && " "}
-              <span className="relative whitespace-nowrap text-sun">
-                {headTail}
-                <svg aria-hidden viewBox="0 0 220 14" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-sun/70">
-                  <path d="M2 10C50 3 120 2 218 8" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-                </svg>
-              </span>
+            <h1 id="hero-heading" className="t-hero mt-4">
+              {hero.headline}
             </h1>
-            <p className="mt-6 max-w-md text-[1.075rem] leading-relaxed text-white/80">{hero.subhead}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/store" className="btn btn-primary min-h-12 px-6 text-base shadow-lg shadow-chai/30">
-                {hero.primaryLabel} <ArrowRight aria-hidden size={18} />
+            <p className="t-lead mt-4 max-w-md">{hero.subhead}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/store" className="btn btn-primary min-h-12 px-7">
+                {hero.primaryLabel}
               </Link>
-              <Link href="/about" className="btn btn-outline-light min-h-12 px-6 text-base">
-                {hero.secondaryLabel}
+              <Link href="/about" className="inline-flex items-center gap-1.5 font-semibold text-garden-deep underline-offset-4 hover:underline">
+                {hero.secondaryLabel} <ArrowRight aria-hidden size={17} />
               </Link>
             </div>
-            <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/80">
-              {facts.slice(1).map(({ icon: Icon, text }) => (
-                <li key={text} className="inline-flex items-center gap-2">
-                  <Icon aria-hidden size={16} className="shrink-0 text-sun" />
-                  {text}
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="relative md:-mr-6 lg:-mr-10 xl:-mr-16">
-            <div aria-hidden className="sun pointer-events-none absolute left-1/2 top-[46%] aspect-square w-[72%] -translate-x-1/2 -translate-y-1/2 !shadow-[0_0_0_clamp(18px,3vw,40px)_rgb(244_179_36/0.14),0_0_0_clamp(36px,6vw,80px)_rgb(244_179_36/0.07)]" />
+          <div className="rounded-2xl bg-[#f6f1e7] px-4 py-8 md:px-6 md:py-12">
             <Image
               src="/images/lineup.webp"
               alt={`The Surya range: ${brands.join(" and ")} teas in jars and pouches`}
@@ -117,40 +72,23 @@ export default async function HomePage() {
               height={1152}
               priority
               quality={82}
-              sizes="(min-width: 1280px) 780px, (min-width: 768px) 55vw, 94vw"
-              className="relative h-auto w-full drop-shadow-[0_30px_30px_rgb(0_0_0/0.35)]"
+              sizes="(min-width: 1280px) 600px, (min-width: 768px) 48vw, 94vw"
+              className="h-auto w-full"
             />
-            {feature && (
-              <Link
-                href={`/store/${feature.slug}`}
-                className="absolute -bottom-6 left-2 flex max-w-[17rem] items-center gap-3 rounded-2xl bg-white p-2.5 pr-4 text-ink no-underline shadow-xl ring-1 ring-black/5 transition-transform hover:-translate-y-0.5 sm:left-6 md:-bottom-10"
-              >
-                <span className={`${panelClass(feature)} relative size-12 shrink-0 overflow-hidden rounded-xl`}>
-                  <Image src={feature.image} alt="" fill sizes="48px" className="object-contain p-1" />
-                </span>
-                <span className="min-w-0 leading-tight">
-                  <span className="block text-xs font-semibold uppercase tracking-wide text-chai">{feature.bestSeller ? "Best seller" : "Our pick"}</span>
-                  <span className="block truncate font-display font-semibold">{feature.name}</span>
-                  <span className="block text-sm text-muted">{priceLabel(feature) ?? "Price on request"}</span>
-                </span>
-              </Link>
-            )}
           </div>
         </div>
       </section>
 
-      {/* Proof strip */}
-      <section aria-label="Surya at a glance" className="relative z-10 bg-paper">
-        <div className="wrap">
-          <dl className="-mt-8 grid grid-cols-2 divide-line overflow-hidden rounded-2xl bg-paper shadow-[0_12px_40px_rgb(15_58_53/0.12)] ring-1 ring-line md:-mt-10 md:grid-cols-4 md:divide-x">
-            {proof.map((p) => (
-              <div key={p.label} className="flex flex-col gap-0.5 px-5 py-5 md:px-7">
-                <dt className="order-2 text-sm text-muted">{p.label}</dt>
-                <dd className="order-1 font-display text-2xl font-semibold text-garden-deep md:text-3xl">{p.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      {/* Trust bar */}
+      <section aria-label="Why Surya" className="border-b border-line bg-paper">
+        <ul className="wrap grid grid-cols-1 divide-y divide-line py-2 text-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-0">
+          {facts.map(({ icon: Icon, text }) => (
+            <li key={text} className="flex items-center gap-3 py-3 sm:justify-center sm:px-4 sm:py-5">
+              <Icon aria-hidden size={20} className="shrink-0 text-garden" />
+              <span className="text-ink/85">{text}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Picks / the range */}
