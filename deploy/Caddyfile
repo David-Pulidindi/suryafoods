@@ -1,0 +1,18 @@
+{$DOMAIN} {
+	encode zstd gzip
+	# Admin and API responses must never be cached
+	@private path /admin* /api/*
+	header @private Cache-Control "no-store"
+	# Uploaded pictures are content-addressed, so they can be cached for a year
+	@media path /media/*
+	header @media Cache-Control "public, max-age=31536000, immutable"
+	request_body {
+		max_size 20MB
+	}
+	reverse_proxy app:3000
+}
+
+# Redirect www to the main address
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}
